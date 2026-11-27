@@ -1,4 +1,4 @@
-# AGENTS.md — Build & Maintenance Guide
+# CONTRIBUTING.md — Build & Maintenance Guide
 
 This document provides complete technical context for developers and AI coding agents working on this **Redmi Note 10 5G (`camellian` / `camellia`) KernelSU-Next** kernel project.
 
