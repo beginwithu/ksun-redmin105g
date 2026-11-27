@@ -57,7 +57,7 @@ Custom-compiled **Linux 4.14.186** stock-based kernel with **[KernelSU-Next](htt
 ## Quick Links
 
 - **Want to flash on your phone?** Follow **[INSTALLATION.md](./INSTALLATION.md)**.
-- **Want to rebuild or maintain this kernel?** See **[AGENTS.md](./AGENTS.md)** and `scripts/build.sh`.
+- **Want to rebuild or maintain this kernel?** See **[CONTRIBUTING.md](./CONTRIBUTING.md)** and `scripts/build.sh`.
 
 ---
 
