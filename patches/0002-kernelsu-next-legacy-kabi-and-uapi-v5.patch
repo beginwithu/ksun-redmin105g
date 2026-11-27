@@ -1,0 +1,40 @@
+diff --git a/kernel/Kbuild b/kernel/Kbuild
+index f7e8d520..0ac00fd7 100644
+--- a/kernel/Kbuild
++++ b/kernel/Kbuild
+@@ -265,13 +265,14 @@ $(shell sed -i '/^extern void __init mnt_init/a int path_umount(struct path *pat
+ $(info -- KSU_NEXT: adding 'int path_umount(struct path *path, int flags);' to $(srctree)/fs/internal.h)
+ endif
+ 
+-ifneq ($(shell grep -q "atomic_t filter_count;" $(srctree)/include/linux/seccomp.h; echo $$?),0)
+-$(info -- KSU_NEXT: patching struct seccomp for filter_count)
+-$(shell sed -i \
+-        -e '/int mode;/a\	atomic_t filter_count;' \
+-        -e '/#include <linux\/thread_info.h>/a\#include <linux/atomic.h>' \
+-$(srctree)/include/linux/seccomp.h)
+-endif
++# NOTE: Skip auto-patching struct seccomp on < 5.9 (KABI preservation for prebuilt vendor modules)
++# ifneq ($(shell grep -q "atomic_t filter_count;" $(srctree)/include/linux/seccomp.h; echo $$?),0)
++# $(info -- KSU_NEXT: patching struct seccomp for filter_count)
++# $(shell sed -i \
++#         -e '/int mode;/a\	atomic_t filter_count;' \
++#         -e '/#include <linux\/thread_info.h>/a\#include <linux/atomic.h>' \
++# $(srctree)/include/linux/seccomp.h)
++# endif
+ 
+ # security/selinux backports
+ ifneq ($(shell grep -q "selinux_inode(inode)" $(srctree)/security/selinux/hooks.c; echo $$?),0)
+diff --git a/uapi/supercall.h b/uapi/supercall.h
+index b2064554..2161ba1e 100644
+--- a/uapi/supercall.h
++++ b/uapi/supercall.h
+@@ -11,7 +11,8 @@
+ // 4: add KSU_GET_INFO_FLAG_BUNDLED
+ // 5: add EVENT_SERVICES with a start/skip result
+ // 6: add KSU_IOCTL_LOOKUP_SYMBOLS and KSU_GET_INFO_FLAG_PREINIT; modules.rc and preinit may live under /metadata/vold/ksu
+-#define KERNEL_SU_UAPI_VERSION 6
++// Pinned to UAPI v5 to match official signed KernelSU-Next Manager v3.4.2 (33355-5) since preinit is disabled on 4.14
++#define KERNEL_SU_UAPI_VERSION 5
+ 
+ /* Magic numbers for reboot hook to install fd */
+ #define KSU_INSTALL_MAGIC1 0xDEADBEEF

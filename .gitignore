@@ -1,0 +1,16 @@
+# Build directories & upstream clones (fetched by scripts/build.sh)
+kernel/
+KernelSU-Next/
+toolchain/
+out/
+boot_work/
+vendor/
+
+# Build logs & temporary artifacts
+*.log
+AnyKernel3/Image.gz
+AnyKernel3/Image.gz-dtb
+AnyKernel3/*.zip
+.DS_Store
+__pycache__/
+*.pyc
